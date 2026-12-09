@@ -74,7 +74,10 @@ _En el curso, los compañeros de otros grupos actuarán como stakeholders en las
 | Riesgo | Fuga de información en el modelo (por ejemplo, usar `DepDelay` para predecir el retraso de llegada) | Usar solo variables conocidas antes de la salida |
 | Dependencia | El modelo estrella depende del dataset limpio (F3) y el dashboard depende del modelo estrella (F4) | Plan escalonado (§4) |
 
-### 2.4 🔲 Decisión de alcance (pendiente: la decide el equipo)
+### 2.4 ✅ Decisión de alcance: Opción A (aprobada por el equipo)
+
+**Decisión:** se descargan los 132 meses completos y se cargan íntegros en PostgreSQL. El EDA y los modelos se hacen sobre una muestra estratificada por año, mes y aerolínea. El dashboard se alimenta de tablas agregadas.
+
 
 | Opción | Descripción | Ventaja | Desventaja |
 |---|---|---|---|

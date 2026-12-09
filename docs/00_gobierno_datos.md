@@ -13,7 +13,8 @@
 
 | Elemento | Convención | Ejemplo |
 |---|---|---|
-| Archivos crudos BTS | `On_Time_YYYY_MM.csv` | `On_Time_2015_07.csv` |
+| ZIP crudos BTS | `data/raw/zip/On_Time_YYYY_MM.zip` | `On_Time_2015_07.zip` |
+| Mes extraído (columnas seleccionadas) | `data/interim/bts_mensual/On_Time_YYYY_MM.parquet` | `On_Time_2015_07.parquet` |
 | Columnas (después de limpiar) | `snake_case`, español para derivadas | `retraso_llegada`, `es_festivo` |
 | Tablas SQL | `fact_` / `dim_` + sustantivo | `fact_flights`, `dim_airport` |
 | Claves | `<entidad>_id` (PK subrogada) | `airline_id`, `fecha_id` |

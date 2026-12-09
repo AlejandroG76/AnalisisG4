@@ -17,9 +17,9 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 
 ```
 ├── data/                    # NO se versiona en git (ver .gitignore)
-│   ├── raw/                 # CSV originales de BTS, sin tocar (On_Time_YYYY_MM.csv)
+│   ├── raw/                 # ZIP originales de BTS sin tocar + manifiesto_descargas.csv
 │   ├── external/            # Lookup tables BTS, aeropuertos FAA, clima, festivos
-│   ├── interim/             # Resultados intermedios del ETL
+│   ├── interim/             # bts_mensual/On_Time_YYYY_MM.parquet (56 columnas) y otros intermedios
 │   └── processed/           # Dataset final limpio (versionado: flights_clean_vX.Y.parquet)
 ├── docs/                    # Documentación CRISP-DM, una carpeta por fase
 │   ├── 00_gobierno_datos.md
