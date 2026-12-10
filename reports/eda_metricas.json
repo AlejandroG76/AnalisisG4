@@ -1,0 +1,1283 @@
+{
+ "cobertura": "2012-01-01 a 2012-12-31",
+ "filas": 6096762,
+ "aeropuertos": 312,
+ "global": {
+  "vuelos": 6096762.0,
+  "puntuales": 4990223.0,
+  "tarde": 1015158.0,
+  "completados": 6005381.0,
+  "cancelados": 78862.0,
+  "retraso": 10.623,
+  "otp": 81.85,
+  "pct_tarde": 16.904,
+  "pct_cancel": 1.294,
+  "otp_completados": 83.096,
+  "desviados": 12519,
+  "retraso_medio_de_retrasados": 56.07
+ },
+ "categorias_pct": {
+  "A tiempo": 81.85,
+  "Leve (15-44)": 9.92,
+  "Moderado (45-119)": 5.09,
+  "Severo (120+)": 1.63,
+  "Sin llegada regular": 1.5
+ },
+ "percentiles_llegada": {
+  "0": -411.0,
+  "0.01": -33.0,
+  "0.25": -13.0,
+  "0.5": -5.0,
+  "0.75": 6.0,
+  "0.9": 30.0,
+  "0.95": 59.0,
+  "0.99": 151.0,
+  "1": 1823.0
+ },
+ "outliers_IQR": {
+  "limite_sup": 34.5,
+  "limite_inf": -41.5,
+  "pct_sup": 8.74,
+  "pct_inf": 0.25
+ },
+ "mes": {
+  "1": {
+   "vuelos": 486133,
+   "puntuales": 407117,
+   "tarde": 70908,
+   "completados": 478025,
+   "cancelados": 7104.0,
+   "retraso": 9.08,
+   "otp": 83.75,
+   "pct_tarde": 14.83,
+   "pct_cancel": 1.46
+  },
+  "2": {
+   "vuelos": 464826,
+   "puntuales": 400504,
+   "tarde": 58987,
+   "completados": 459491,
+   "cancelados": 4661.0,
+   "retraso": 7.57,
+   "otp": 86.16,
+   "pct_tarde": 12.84,
+   "pct_cancel": 1.0
+  },
+  "3": {
+   "vuelos": 521628,
+   "puntuales": 428718,
+   "tarde": 86476,
+   "completados": 515194,
+   "cancelados": 5410.0,
+   "retraso": 10.38,
+   "otp": 82.19,
+   "pct_tarde": 16.79,
+   "pct_cancel": 1.04
+  },
+  "4": {
+   "vuelos": 505218,
+   "puntuales": 435791,
+   "tarde": 63639,
+   "completados": 499430,
+   "cancelados": 4961.0,
+   "retraso": 7.68,
+   "otp": 86.26,
+   "pct_tarde": 12.74,
+   "pct_cancel": 0.98
+  },
+  "5": {
+   "vuelos": 518423,
+   "puntuales": 432244,
+   "tarde": 80453,
+   "completados": 512697,
+   "cancelados": 4479.0,
+   "retraso": 9.84,
+   "otp": 83.38,
+   "pct_tarde": 15.69,
+   "pct_cancel": 0.86
+  },
+  "6": {
+   "vuelos": 526933,
+   "puntuales": 425049,
+   "tarde": 94684,
+   "completados": 519733,
+   "cancelados": 5786.0,
+   "retraso": 11.85,
+   "otp": 80.66,
+   "pct_tarde": 18.22,
+   "pct_cancel": 1.1
+  },
+  "7": {
+   "vuelos": 545131,
+   "puntuales": 414377,
+   "tarde": 121396,
+   "completados": 535773,
+   "cancelados": 7710.0,
+   "retraso": 15.48,
+   "otp": 76.01,
+   "pct_tarde": 22.66,
+   "pct_cancel": 1.41
+  },
+  "8": {
+   "vuelos": 540793,
+   "puntuales": 428020,
+   "tarde": 104434,
+   "completados": 532454,
+   "cancelados": 7099.0,
+   "retraso": 12.8,
+   "otp": 79.15,
+   "pct_tarde": 19.61,
+   "pct_cancel": 1.31
+  },
+  "9": {
+   "vuelos": 490199,
+   "puntuales": 408355,
+   "tarde": 77075,
+   "completados": 485430,
+   "cancelados": 3953.0,
+   "retraso": 9.84,
+   "otp": 83.3,
+   "pct_tarde": 15.88,
+   "pct_cancel": 0.81
+  },
+  "10": {
+   "vuelos": 515254,
+   "puntuales": 413287,
+   "tarde": 86545,
+   "completados": 499832,
+   "cancelados": 14624.0,
+   "retraso": 10.21,
+   "otp": 80.21,
+   "pct_tarde": 17.31,
+   "pct_cancel": 2.84
+  },
+  "11": {
+   "vuelos": 488006,
+   "puntuales": 418368,
+   "tarde": 63834,
+   "completados": 482202,
+   "cancelados": 5105.0,
+   "retraso": 8.23,
+   "otp": 85.73,
+   "pct_tarde": 13.24,
+   "pct_cancel": 1.05
+  },
+  "12": {
+   "vuelos": 494218,
+   "puntuales": 378393,
+   "tarde": 106727,
+   "completados": 485120,
+   "cancelados": 7970.0,
+   "retraso": 13.68,
+   "otp": 76.56,
+   "pct_tarde": 22.0,
+   "pct_cancel": 1.61
+  }
+ },
+ "dia_semana": {
+  "1": {
+   "vuelos": 916747,
+   "puntuales": 745708,
+   "tarde": 155884,
+   "completados": 901592,
+   "cancelados": 13273.0,
+   "retraso": 10.84,
+   "otp": 81.34,
+   "pct_tarde": 17.29,
+   "pct_cancel": 1.45
+  },
+  "2": {
+   "vuelos": 871412,
+   "puntuales": 723114,
+   "tarde": 132691,
+   "completados": 855805,
+   "cancelados": 13904.0,
+   "retraso": 9.59,
+   "otp": 82.98,
+   "pct_tarde": 15.5,
+   "pct_cancel": 1.6
+  },
+  "3": {
+   "vuelos": 883207,
+   "puntuales": 732574,
+   "tarde": 135931,
+   "completados": 868505,
+   "cancelados": 12838.0,
+   "retraso": 9.93,
+   "otp": 82.94,
+   "pct_tarde": 15.65,
+   "pct_cancel": 1.45
+  },
+  "4": {
+   "vuelos": 905827,
+   "puntuales": 727055,
+   "tarde": 164619,
+   "completados": 891674,
+   "cancelados": 12231.0,
+   "retraso": 11.6,
+   "otp": 80.26,
+   "pct_tarde": 18.46,
+   "pct_cancel": 1.35
+  },
+  "5": {
+   "vuelos": 910135,
+   "puntuales": 722171,
+   "tarde": 174324,
+   "completados": 896495,
+   "cancelados": 11829.0,
+   "retraso": 12.4,
+   "otp": 79.35,
+   "pct_tarde": 19.45,
+   "pct_cancel": 1.3
+  },
+  "6": {
+   "vuelos": 740232,
+   "puntuales": 624083,
+   "tarde": 108861,
+   "completados": 732944,
+   "cancelados": 5792.0,
+   "retraso": 9.14,
+   "otp": 84.31,
+   "pct_tarde": 14.85,
+   "pct_cancel": 0.78
+  },
+  "7": {
+   "vuelos": 869202,
+   "puntuales": 715518,
+   "tarde": 142848,
+   "completados": 858366,
+   "cancelados": 8995.0,
+   "retraso": 10.52,
+   "otp": 82.32,
+   "pct_tarde": 16.64,
+   "pct_cancel": 1.03
+  }
+ },
+ "hora": {
+  "0": {
+   "vuelos": 7469,
+   "puntuales": 6300,
+   "tarde": 1114,
+   "completados": 7414,
+   "cancelados": 41.0,
+   "retraso": 8.79,
+   "otp": 84.35,
+   "pct_tarde": 15.03,
+   "pct_cancel": 0.55
+  },
+  "1": {
+   "vuelos": 3844,
+   "puntuales": 3299,
+   "tarde": 525,
+   "completados": 3824,
+   "cancelados": 12.0,
+   "retraso": 8.83,
+   "otp": 85.82,
+   "pct_tarde": 13.73,
+   "pct_cancel": 0.31
+  },
+  "2": {
+   "vuelos": 867,
+   "puntuales": 744,
+   "tarde": 110,
+   "completados": 854,
+   "cancelados": 11.0,
+   "retraso": 7.13,
+   "otp": 85.81,
+   "pct_tarde": 12.88,
+   "pct_cancel": 1.27
+  },
+  "3": {
+   "vuelos": 549,
+   "puntuales": 455,
+   "tarde": 89,
+   "completados": 544,
+   "cancelados": 2.0,
+   "retraso": 9.54,
+   "otp": 82.88,
+   "pct_tarde": 16.36,
+   "pct_cancel": 0.36
+  },
+  "4": {
+   "vuelos": 673,
+   "puntuales": 579,
+   "tarde": 80,
+   "completados": 659,
+   "cancelados": 14.0,
+   "retraso": 6.29,
+   "otp": 86.03,
+   "pct_tarde": 12.14,
+   "pct_cancel": 2.08
+  },
+  "5": {
+   "vuelos": 76037,
+   "puntuales": 69116,
+   "tarde": 5574,
+   "completados": 74690,
+   "cancelados": 1221.0,
+   "retraso": 5.75,
+   "otp": 90.9,
+   "pct_tarde": 7.46,
+   "pct_cancel": 1.61
+  },
+  "6": {
+   "vuelos": 429422,
+   "puntuales": 389918,
+   "tarde": 32604,
+   "completados": 422522,
+   "cancelados": 6055.0,
+   "retraso": 5.5,
+   "otp": 90.8,
+   "pct_tarde": 7.72,
+   "pct_cancel": 1.41
+  },
+  "7": {
+   "vuelos": 406545,
+   "puntuales": 362054,
+   "tarde": 38850,
+   "completados": 400904,
+   "cancelados": 4742.0,
+   "retraso": 6.33,
+   "otp": 89.06,
+   "pct_tarde": 9.69,
+   "pct_cancel": 1.17
+  },
+  "8": {
+   "vuelos": 427914,
+   "puntuales": 373555,
+   "tarde": 48771,
+   "completados": 422326,
+   "cancelados": 4780.0,
+   "retraso": 7.26,
+   "otp": 87.3,
+   "pct_tarde": 11.55,
+   "pct_cancel": 1.12
+  },
+  "9": {
+   "vuelos": 371782,
+   "puntuales": 321496,
+   "tarde": 45664,
+   "completados": 367160,
+   "cancelados": 4029.0,
+   "retraso": 7.67,
+   "otp": 86.47,
+   "pct_tarde": 12.44,
+   "pct_cancel": 1.08
+  },
+  "10": {
+   "vuelos": 391877,
+   "puntuales": 332915,
+   "tarde": 54058,
+   "completados": 386973,
+   "cancelados": 4205.0,
+   "retraso": 8.5,
+   "otp": 84.95,
+   "pct_tarde": 13.97,
+   "pct_cancel": 1.07
+  },
+  "11": {
+   "vuelos": 395973,
+   "puntuales": 334217,
+   "tarde": 56646,
+   "completados": 390863,
+   "cancelados": 4272.0,
+   "retraso": 8.87,
+   "otp": 84.4,
+   "pct_tarde": 14.49,
+   "pct_cancel": 1.08
+  },
+  "12": {
+   "vuelos": 375607,
+   "puntuales": 310801,
+   "tarde": 59644,
+   "completados": 370445,
+   "cancelados": 4368.0,
+   "retraso": 10.04,
+   "otp": 82.75,
+   "pct_tarde": 16.1,
+   "pct_cancel": 1.16
+  },
+  "13": {
+   "vuelos": 392272,
+   "puntuales": 318779,
+   "tarde": 67891,
+   "completados": 386670,
+   "cancelados": 4734.0,
+   "retraso": 10.91,
+   "otp": 81.26,
+   "pct_tarde": 17.56,
+   "pct_cancel": 1.21
+  },
+  "14": {
+   "vuelos": 377297,
+   "puntuales": 299948,
+   "tarde": 71555,
+   "completados": 371503,
+   "cancelados": 4916.0,
+   "retraso": 12.23,
+   "otp": 79.5,
+   "pct_tarde": 19.26,
+   "pct_cancel": 1.3
+  },
+  "15": {
+   "vuelos": 369253,
+   "puntuales": 289852,
+   "tarde": 73649,
+   "completados": 363501,
+   "cancelados": 4939.0,
+   "retraso": 12.76,
+   "otp": 78.5,
+   "pct_tarde": 20.26,
+   "pct_cancel": 1.34
+  },
+  "16": {
+   "vuelos": 377891,
+   "puntuales": 293612,
+   "tarde": 78193,
+   "completados": 371805,
+   "cancelados": 5280.0,
+   "retraso": 13.37,
+   "otp": 77.7,
+   "pct_tarde": 21.03,
+   "pct_cancel": 1.4
+  },
+  "17": {
+   "vuelos": 417398,
+   "puntuales": 318237,
+   "tarde": 92071,
+   "completados": 410308,
+   "cancelados": 6146.0,
+   "retraso": 14.4,
+   "otp": 76.24,
+   "pct_tarde": 22.44,
+   "pct_cancel": 1.47
+  },
+  "18": {
+   "vuelos": 349107,
+   "puntuales": 262759,
+   "tarde": 80179,
+   "completados": 342938,
+   "cancelados": 5393.0,
+   "retraso": 14.89,
+   "otp": 75.27,
+   "pct_tarde": 23.38,
+   "pct_cancel": 1.54
+  },
+  "19": {
+   "vuelos": 359384,
+   "puntuales": 270808,
+   "tarde": 82455,
+   "completados": 353263,
+   "cancelados": 5401.0,
+   "retraso": 14.65,
+   "otp": 75.35,
+   "pct_tarde": 23.34,
+   "pct_cancel": 1.5
+  },
+  "20": {
+   "vuelos": 243626,
+   "puntuales": 181597,
+   "tarde": 57863,
+   "completados": 239460,
+   "cancelados": 3671.0,
+   "retraso": 14.71,
+   "otp": 74.54,
+   "pct_tarde": 24.16,
+   "pct_cancel": 1.51
+  },
+  "21": {
+   "vuelos": 190631,
+   "puntuales": 144146,
+   "tarde": 43252,
+   "completados": 187398,
+   "cancelados": 2883.0,
+   "retraso": 13.63,
+   "otp": 75.62,
+   "pct_tarde": 23.08,
+   "pct_cancel": 1.51
+  },
+  "22": {
+   "vuelos": 99090,
+   "puntuales": 79216,
+   "tarde": 18253,
+   "completados": 97469,
+   "cancelados": 1459.0,
+   "retraso": 10.72,
+   "otp": 79.94,
+   "pct_tarde": 18.73,
+   "pct_cancel": 1.47
+  },
+  "23": {
+   "vuelos": 32254,
+   "puntuales": 25820,
+   "tarde": 6068,
+   "completados": 31888,
+   "cancelados": 288.0,
+   "retraso": 10.93,
+   "otp": 80.05,
+   "pct_tarde": 19.03,
+   "pct_cancel": 0.89
+  }
+ },
+ "periodos": {
+  "4 de julio": {
+   "vuelos": 47395,
+   "puntuales": 40819,
+   "tarde": 6208,
+   "completados": 47027,
+   "cancelados": 233.0,
+   "retraso": 8.58,
+   "otp": 86.13,
+   "pct_tarde": 13.2,
+   "pct_cancel": 0.49
+  },
+  "Acción de Gracias": {
+   "vuelos": 74954,
+   "puntuales": 65179,
+   "tarde": 9191,
+   "completados": 74370,
+   "cancelados": 434.0,
+   "retraso": 8.73,
+   "otp": 86.96,
+   "pct_tarde": 12.36,
+   "pct_cancel": 0.58
+  },
+  "Navidad y Año Nuevo": {
+   "vuelos": 238229,
+   "puntuales": 164387,
+   "tarde": 67982,
+   "completados": 232369,
+   "cancelados": 5337.0,
+   "retraso": 18.32,
+   "otp": 69.0,
+   "pct_tarde": 29.26,
+   "pct_cancel": 2.24
+  },
+  "Resto del año": {
+   "vuelos": 5736184,
+   "puntuales": 4719838,
+   "tarde": 931777,
+   "completados": 5651615,
+   "cancelados": 72858.0,
+   "retraso": 10.35,
+   "otp": 82.28,
+   "pct_tarde": 16.49,
+   "pct_cancel": 1.27
+  }
+ },
+ "festivo_federal": {
+  "False": {
+   "vuelos": 5908209,
+   "puntuales": 4834199,
+   "tarde": 984690,
+   "completados": 5818889,
+   "cancelados": 77194.0,
+   "retraso": 10.64,
+   "otp": 81.82,
+   "pct_tarde": 16.92,
+   "pct_cancel": 1.31
+  },
+  "True": {
+   "vuelos": 188553,
+   "puntuales": 156024,
+   "tarde": 30468,
+   "completados": 186492,
+   "cancelados": 1668.0,
+   "retraso": 10.09,
+   "otp": 82.75,
+   "pct_tarde": 16.34,
+   "pct_cancel": 0.88
+  }
+ },
+ "chi2": {
+  "Month": {
+   "chi2": 43625,
+   "gl": 11,
+   "p": 0.0,
+   "V": 0.0852
+  },
+  "DayOfWeek": {
+   "chi2": 10158,
+   "gl": 6,
+   "p": 0.0,
+   "V": 0.0411
+  },
+  "hora_salida": {
+   "chi2": 116076,
+   "gl": 23,
+   "p": 0.0,
+   "V": 0.139
+  },
+  "Reporting_Airline": {
+   "chi2": 53689,
+   "gl": 14,
+   "p": 0.0,
+   "V": 0.0946
+  }
+ },
+ "aerolinea": {
+  "HA": {
+   "vuelos": 74109,
+   "puntuales": 69204,
+   "tarde": 4798,
+   "completados": 74002,
+   "cancelados": 67.0,
+   "retraso": 4.39,
+   "otp": 93.38,
+   "pct_tarde": 6.48,
+   "pct_cancel": 0.09
+  },
+  "AS": {
+   "vuelos": 147569,
+   "puntuales": 129152,
+   "tarde": 16779,
+   "completados": 145931,
+   "cancelados": 1197.0,
+   "retraso": 7.05,
+   "otp": 87.52,
+   "pct_tarde": 11.5,
+   "pct_cancel": 0.81
+  },
+  "FL": {
+   "vuelos": 218162,
+   "puntuales": 190002,
+   "tarde": 26235,
+   "completados": 216237,
+   "cancelados": 1511.0,
+   "retraso": 7.36,
+   "otp": 87.09,
+   "pct_tarde": 12.13,
+   "pct_cancel": 0.69
+  },
+  "DL": {
+   "vuelos": 726879,
+   "puntuales": 629077,
+   "tarde": 92829,
+   "completados": 721906,
+   "cancelados": 3713.0,
+   "retraso": 8.13,
+   "otp": 86.54,
+   "pct_tarde": 12.86,
+   "pct_cancel": 0.51
+  },
+  "US": {
+   "vuelos": 404263,
+   "puntuales": 347172,
+   "tarde": 52595,
+   "completados": 399767,
+   "cancelados": 3990.0,
+   "retraso": 7.14,
+   "otp": 85.88,
+   "pct_tarde": 13.16,
+   "pct_cancel": 0.99
+  },
+  "YV": {
+   "vuelos": 133976,
+   "puntuales": 113880,
+   "tarde": 18023,
+   "completados": 131903,
+   "cancelados": 1902.0,
+   "retraso": 8.62,
+   "otp": 85.0,
+   "pct_tarde": 13.66,
+   "pct_cancel": 1.42
+  },
+  "VX": {
+   "vuelos": 54742,
+   "puntuales": 45684,
+   "tarde": 8699,
+   "completados": 54383,
+   "cancelados": 285.0,
+   "retraso": 12.53,
+   "otp": 83.45,
+   "pct_tarde": 16.0,
+   "pct_cancel": 0.52
+  },
+  "WN": {
+   "vuelos": 1140535,
+   "puntuales": 948106,
+   "tarde": 180969,
+   "completados": 1129075,
+   "cancelados": 9580.0,
+   "retraso": 9.04,
+   "otp": 83.13,
+   "pct_tarde": 16.03,
+   "pct_cancel": 0.84
+  },
+  "MQ": {
+   "vuelos": 473140,
+   "puntuales": 386109,
+   "tarde": 75466,
+   "completados": 461575,
+   "cancelados": 10373.0,
+   "retraso": 10.74,
+   "otp": 81.61,
+   "pct_tarde": 16.35,
+   "pct_cancel": 2.19
+  },
+  "OO": {
+   "vuelos": 617756,
+   "puntuales": 504123,
+   "tarde": 101231,
+   "completados": 605354,
+   "cancelados": 11167.0,
+   "retraso": 10.44,
+   "otp": 81.61,
+   "pct_tarde": 16.72,
+   "pct_cancel": 1.81
+  },
+  "B6": {
+   "vuelos": 229056,
+   "puntuales": 181254,
+   "tarde": 44965,
+   "completados": 226219,
+   "cancelados": 2387.0,
+   "retraso": 13.29,
+   "otp": 79.13,
+   "pct_tarde": 19.88,
+   "pct_cancel": 1.04
+  },
+  "F9": {
+   "vuelos": 79255,
+   "puntuales": 61767,
+   "tarde": 17122,
+   "completados": 78889,
+   "cancelados": 250.0,
+   "retraso": 11.94,
+   "otp": 77.93,
+   "pct_tarde": 21.7,
+   "pct_cancel": 0.32
+  },
+  "UA": {
+   "vuelos": 531245,
+   "puntuales": 410937,
+   "tarde": 111579,
+   "completados": 522516,
+   "cancelados": 7599.0,
+   "retraso": 13.51,
+   "otp": 77.35,
+   "pct_tarde": 21.35,
+   "pct_cancel": 1.43
+  },
+  "AA": {
+   "vuelos": 525220,
+   "puntuales": 404122,
+   "tarde": 109752,
+   "completados": 513874,
+   "cancelados": 9569.0,
+   "retraso": 13.39,
+   "otp": 76.94,
+   "pct_tarde": 21.36,
+   "pct_cancel": 1.82
+  },
+  "EV": {
+   "vuelos": 740855,
+   "puntuales": 569634,
+   "tarde": 154116,
+   "completados": 723750,
+   "cancelados": 15272.0,
+   "retraso": 15.11,
+   "otp": 76.89,
+   "pct_tarde": 21.29,
+   "pct_cancel": 2.06
+  }
+ },
+ "aeropuerto_umbral_vuelos": 10000,
+ "aeropuertos_comparados": 87,
+ "aeropuerto_top10": {
+  "SFO": {
+   "vuelos": 171339,
+   "puntuales": 119855,
+   "tarde": 46914,
+   "completados": 166769,
+   "cancelados": 4232.0,
+   "retraso": 20.57,
+   "otp": 69.95,
+   "pct_tarde": 28.13,
+   "pct_cancel": 2.47,
+   "CarrierDelay": 16.5,
+   "LateAircraftDelay": 31.1,
+   "NASDelay": 49.7,
+   "WeatherDelay": 2.6,
+   "SecurityDelay": 0.1
+  },
+  "EWR": {
+   "vuelos": 120534,
+   "puntuales": 83697,
+   "tarde": 32612,
+   "completados": 116309,
+   "cancelados": 3915.0,
+   "retraso": 19.38,
+   "otp": 69.44,
+   "pct_tarde": 28.04,
+   "pct_cancel": 3.25,
+   "CarrierDelay": 21.7,
+   "LateAircraftDelay": 31.8,
+   "NASDelay": 40.2,
+   "WeatherDelay": 6.2,
+   "SecurityDelay": 0.0
+  },
+  "TUL": {
+   "vuelos": 18796,
+   "puntuales": 14652,
+   "tarde": 3919,
+   "completados": 18571,
+   "cancelados": 180.0,
+   "retraso": 12.71,
+   "otp": 77.95,
+   "pct_tarde": 21.1,
+   "pct_cancel": 0.96,
+   "CarrierDelay": 39.3,
+   "LateAircraftDelay": 44.1,
+   "NASDelay": 12.4,
+   "WeatherDelay": 4.1,
+   "SecurityDelay": 0.1
+  },
+  "RIC": {
+   "vuelos": 16663,
+   "puntuales": 13055,
+   "tarde": 3346,
+   "completados": 16401,
+   "cancelados": 229.0,
+   "retraso": 13.03,
+   "otp": 78.35,
+   "pct_tarde": 20.4,
+   "pct_cancel": 1.37,
+   "CarrierDelay": 39.5,
+   "LateAircraftDelay": 40.1,
+   "NASDelay": 16.4,
+   "WeatherDelay": 3.9,
+   "SecurityDelay": 0.1
+  },
+  "LGA": {
+   "vuelos": 99373,
+   "puntuales": 76269,
+   "tarde": 19345,
+   "completados": 95614,
+   "cancelados": 3361.0,
+   "retraso": 13.57,
+   "otp": 76.75,
+   "pct_tarde": 20.23,
+   "pct_cancel": 3.38,
+   "CarrierDelay": 22.5,
+   "LateAircraftDelay": 26.0,
+   "NASDelay": 46.8,
+   "WeatherDelay": 4.7,
+   "SecurityDelay": 0.0
+  },
+  "SDF": {
+   "vuelos": 15257,
+   "puntuales": 12050,
+   "tarde": 3046,
+   "completados": 15096,
+   "cancelados": 140.0,
+   "retraso": 12.58,
+   "otp": 78.98,
+   "pct_tarde": 20.18,
+   "pct_cancel": 0.92,
+   "CarrierDelay": 38.2,
+   "LateAircraftDelay": 44.8,
+   "NASDelay": 13.6,
+   "WeatherDelay": 3.4,
+   "SecurityDelay": 0.1
+  },
+  "FAT": {
+   "vuelos": 11395,
+   "puntuales": 9003,
+   "tarde": 2271,
+   "completados": 11274,
+   "cancelados": 105.0,
+   "retraso": 12.99,
+   "otp": 79.01,
+   "pct_tarde": 20.14,
+   "pct_cancel": 0.92,
+   "CarrierDelay": 30.2,
+   "LateAircraftDelay": 58.9,
+   "NASDelay": 8.6,
+   "WeatherDelay": 2.2,
+   "SecurityDelay": 0.1
+  },
+  "COS": {
+   "vuelos": 11618,
+   "puntuales": 9162,
+   "tarde": 2302,
+   "completados": 11464,
+   "cancelados": 115.0,
+   "retraso": 12.04,
+   "otp": 78.86,
+   "pct_tarde": 20.08,
+   "pct_cancel": 0.99,
+   "CarrierDelay": 35.5,
+   "LateAircraftDelay": 44.2,
+   "NASDelay": 16.0,
+   "WeatherDelay": 4.2,
+   "SecurityDelay": 0.1
+  },
+  "ICT": {
+   "vuelos": 10208,
+   "puntuales": 8047,
+   "tarde": 2019,
+   "completados": 10066,
+   "cancelados": 127.0,
+   "retraso": 12.34,
+   "otp": 78.83,
+   "pct_tarde": 20.06,
+   "pct_cancel": 1.24,
+   "CarrierDelay": 38.1,
+   "LateAircraftDelay": 42.8,
+   "NASDelay": 16.0,
+   "WeatherDelay": 3.2,
+   "SecurityDelay": 0.0
+  },
+  "XNA": {
+   "vuelos": 12254,
+   "puntuales": 9636,
+   "tarde": 2383,
+   "completados": 12019,
+   "cancelados": 209.0,
+   "retraso": 12.22,
+   "otp": 78.64,
+   "pct_tarde": 19.83,
+   "pct_cancel": 1.71,
+   "CarrierDelay": 37.4,
+   "LateAircraftDelay": 37.8,
+   "NASDelay": 17.5,
+   "WeatherDelay": 7.1,
+   "SecurityDelay": 0.1
+  }
+ },
+ "aeropuerto_mejores5": {
+  "HNL": {
+   "vuelos": 54708,
+   "puntuales": 47967,
+   "tarde": 6410,
+   "completados": 54377,
+   "cancelados": 269.0,
+   "retraso": 8.16,
+   "otp": 87.68,
+   "pct_tarde": 11.79,
+   "pct_cancel": 0.49
+  },
+  "SLC": {
+   "vuelos": 110303,
+   "puntuales": 97671,
+   "tarde": 11816,
+   "completados": 109487,
+   "cancelados": 754.0,
+   "retraso": 6.48,
+   "otp": 88.55,
+   "pct_tarde": 10.79,
+   "pct_cancel": 0.68
+  },
+  "LIH": {
+   "vuelos": 13016,
+   "puntuales": 11541,
+   "tarde": 1378,
+   "completados": 12919,
+   "cancelados": 73.0,
+   "retraso": 6.89,
+   "otp": 88.67,
+   "pct_tarde": 10.67,
+   "pct_cancel": 0.56
+  },
+  "OGG": {
+   "vuelos": 23947,
+   "puntuales": 21304,
+   "tarde": 2515,
+   "completados": 23819,
+   "cancelados": 91.0,
+   "retraso": 7.08,
+   "otp": 88.96,
+   "pct_tarde": 10.56,
+   "pct_cancel": 0.38
+  },
+  "KOA": {
+   "vuelos": 12872,
+   "puntuales": 11539,
+   "tarde": 1286,
+   "completados": 12825,
+   "cancelados": 34.0,
+   "retraso": 6.61,
+   "otp": 89.64,
+   "pct_tarde": 10.03,
+   "pct_cancel": 0.26
+  }
+ },
+ "top10_cuota_retrasos": 11.64,
+ "causas_pct": {
+  "CarrierDelay": 31.92,
+  "LateAircraftDelay": 41.41,
+  "NASDelay": 22.54,
+  "WeatherDelay": 4.01,
+  "SecurityDelay": 0.13
+ },
+ "causas_aerolinea": {
+  "AA": {
+   "CarrierDelay": 34.5,
+   "LateAircraftDelay": 37.0,
+   "NASDelay": 22.9,
+   "WeatherDelay": 5.5,
+   "SecurityDelay": 0.1
+  },
+  "AS": {
+   "CarrierDelay": 32.2,
+   "LateAircraftDelay": 36.3,
+   "NASDelay": 26.5,
+   "WeatherDelay": 4.6,
+   "SecurityDelay": 0.4
+  },
+  "B6": {
+   "CarrierDelay": 33.8,
+   "LateAircraftDelay": 39.0,
+   "NASDelay": 24.2,
+   "WeatherDelay": 2.9,
+   "SecurityDelay": 0.2
+  },
+  "DL": {
+   "CarrierDelay": 38.3,
+   "LateAircraftDelay": 31.7,
+   "NASDelay": 26.5,
+   "WeatherDelay": 3.5,
+   "SecurityDelay": 0.0
+  },
+  "EV": {
+   "CarrierDelay": 33.6,
+   "LateAircraftDelay": 44.4,
+   "NASDelay": 18.3,
+   "WeatherDelay": 3.7,
+   "SecurityDelay": 0.1
+  },
+  "F9": {
+   "CarrierDelay": 27.3,
+   "LateAircraftDelay": 36.1,
+   "NASDelay": 34.8,
+   "WeatherDelay": 1.7,
+   "SecurityDelay": 0.0
+  },
+  "FL": {
+   "CarrierDelay": 21.4,
+   "LateAircraftDelay": 44.8,
+   "NASDelay": 33.0,
+   "WeatherDelay": 0.8,
+   "SecurityDelay": 0.0
+  },
+  "HA": {
+   "CarrierDelay": 69.5,
+   "LateAircraftDelay": 27.1,
+   "NASDelay": 1.6,
+   "WeatherDelay": 1.6,
+   "SecurityDelay": 0.2
+  },
+  "MQ": {
+   "CarrierDelay": 32.3,
+   "LateAircraftDelay": 34.6,
+   "NASDelay": 22.7,
+   "WeatherDelay": 10.3,
+   "SecurityDelay": 0.0
+  },
+  "OO": {
+   "CarrierDelay": 24.4,
+   "LateAircraftDelay": 50.7,
+   "NASDelay": 22.9,
+   "WeatherDelay": 2.0,
+   "SecurityDelay": 0.1
+  },
+  "UA": {
+   "CarrierDelay": 32.9,
+   "LateAircraftDelay": 38.6,
+   "NASDelay": 25.8,
+   "WeatherDelay": 2.5,
+   "SecurityDelay": 0.2
+  },
+  "US": {
+   "CarrierDelay": 33.6,
+   "LateAircraftDelay": 25.7,
+   "NASDelay": 37.4,
+   "WeatherDelay": 3.0,
+   "SecurityDelay": 0.4
+  },
+  "VX": {
+   "CarrierDelay": 14.1,
+   "LateAircraftDelay": 29.5,
+   "NASDelay": 49.2,
+   "WeatherDelay": 7.0,
+   "SecurityDelay": 0.2
+  },
+  "WN": {
+   "CarrierDelay": 29.5,
+   "LateAircraftDelay": 52.3,
+   "NASDelay": 14.0,
+   "WeatherDelay": 4.0,
+   "SecurityDelay": 0.3
+  },
+  "YV": {
+   "CarrierDelay": 31.9,
+   "LateAircraftDelay": 48.1,
+   "NASDelay": 16.2,
+   "WeatherDelay": 3.6,
+   "SecurityDelay": 0.2
+  }
+ },
+ "causas_region": {
+  "Medio Oeste": {
+   "CarrierDelay": 32.5,
+   "LateAircraftDelay": 42.3,
+   "NASDelay": 20.5,
+   "WeatherDelay": 4.6,
+   "SecurityDelay": 0.1
+  },
+  "Noreste": {
+   "CarrierDelay": 28.5,
+   "LateAircraftDelay": 34.4,
+   "NASDelay": 32.5,
+   "WeatherDelay": 4.6,
+   "SecurityDelay": 0.1
+  },
+  "Oeste": {
+   "CarrierDelay": 29.9,
+   "LateAircraftDelay": 44.1,
+   "NASDelay": 22.9,
+   "WeatherDelay": 3.0,
+   "SecurityDelay": 0.2
+  },
+  "Sur": {
+   "CarrierDelay": 34.1,
+   "LateAircraftDelay": 41.7,
+   "NASDelay": 19.8,
+   "WeatherDelay": 4.3,
+   "SecurityDelay": 0.1
+  },
+  "Territorios": {
+   "CarrierDelay": 45.7,
+   "LateAircraftDelay": 29.6,
+   "NASDelay": 19.9,
+   "WeatherDelay": 4.6,
+   "SecurityDelay": 0.2
+  }
+ },
+ "clima_pct_por_mes": {
+  "1": 5.6,
+  "2": 3.9,
+  "3": 4.2,
+  "4": 4.38,
+  "5": 5.25,
+  "6": 3.95,
+  "7": 4.97,
+  "8": 3.61,
+  "9": 2.58,
+  "10": 2.01,
+  "11": 2.9,
+  "12": 4.11
+ },
+ "cancelacion_motivo": {
+  "B": 33611,
+  "A": 30291,
+  "C": 14939,
+  "D": 21
+ },
+ "cancel_clima_por_mes": {
+  "1": 2184,
+  "2": 1534,
+  "3": 1303,
+  "4": 1681,
+  "5": 1147,
+  "6": 1356,
+  "7": 1867,
+  "8": 2852,
+  "9": 519,
+  "10": 11985,
+  "11": 2799,
+  "12": 4384
+ },
+ "dias_mas_cancelados": {
+  "2012-10-29": 27.77,
+  "2012-10-30": 25.26,
+  "2012-10-31": 12.43,
+  "2012-01-20": 6.88,
+  "2012-11-07": 6.65
+ },
+ "dias_menos_puntuales": {
+  "2012-12-26": 47.72,
+  "2012-12-27": 55.56,
+  "2012-12-21": 57.27,
+  "2012-12-20": 58.96,
+  "2012-01-21": 59.47
+ },
+ "duracion": {
+  "prog": 134.05,
+  "real": 129.46
+ },
+ "recuperado_por_distancia": {
+  "<500": 3.49,
+  "500-1000": 4.64,
+  "1000-1500": 5.5,
+  "1500-2500": 7.22,
+  ">2500": 7.19
+ },
+ "spearman": {
+  "DepDelay": {
+   "DepDelay": 1.0,
+   "ArrDelay": 0.638,
+   "TaxiOut": 0.008,
+   "TaxiIn": -0.06,
+   "AirTime": 0.079,
+   "Distance": 0.085,
+   "hora_salida": 0.156
+  },
+  "ArrDelay": {
+   "DepDelay": 0.638,
+   "ArrDelay": 1.0,
+   "TaxiOut": 0.242,
+   "TaxiIn": 0.096,
+   "AirTime": -0.002,
+   "Distance": -0.033,
+   "hora_salida": 0.123
+  },
+  "TaxiOut": {
+   "DepDelay": 0.008,
+   "ArrDelay": 0.242,
+   "TaxiOut": 1.0,
+   "TaxiIn": 0.079,
+   "AirTime": 0.147,
+   "Distance": 0.138,
+   "hora_salida": -0.008
+  },
+  "TaxiIn": {
+   "DepDelay": -0.06,
+   "ArrDelay": 0.096,
+   "TaxiOut": 0.079,
+   "TaxiIn": 1.0,
+   "AirTime": 0.139,
+   "Distance": 0.128,
+   "hora_salida": -0.07
+  },
+  "AirTime": {
+   "DepDelay": 0.079,
+   "ArrDelay": -0.002,
+   "TaxiOut": 0.147,
+   "TaxiIn": 0.139,
+   "AirTime": 1.0,
+   "Distance": 0.987,
+   "hora_salida": -0.037
+  },
+  "Distance": {
+   "DepDelay": 0.085,
+   "ArrDelay": -0.033,
+   "TaxiOut": 0.138,
+   "TaxiIn": 0.128,
+   "AirTime": 0.987,
+   "Distance": 1.0,
+   "hora_salida": -0.029
+  },
+  "hora_salida": {
+   "DepDelay": 0.156,
+   "ArrDelay": 0.123,
+   "TaxiOut": -0.008,
+   "TaxiIn": -0.07,
+   "AirTime": -0.037,
+   "Distance": -0.029,
+   "hora_salida": 1.0
+  }
+ },
+ "pearson_dep_arr": 0.941
+}

@@ -1,2 +1,10 @@
-pandas>=2.0
+pandas>=2.0,<3
 pyarrow>=14.0
+scikit-learn>=1.4
+matplotlib>=3.8
+holidays>=0.50
+airportsdata
+psycopg2-binary>=2.9
+markdown>=3.5
+xhtml2pdf==0.2.11
+pypdf>=4

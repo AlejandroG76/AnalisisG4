@@ -2,6 +2,8 @@
 
 **Grupo 4 · Periodo de análisis: enero 2012 – diciembre 2022** · Versión 0.1 (borrador) · Responsable: Data Administrator
 
+> **Nota:** BTS no responde desde el 10-dic-2026. Las cifras actuales cubren solo 2012 y se ajustarán al añadir los demás años.
+>
 > Borrador para revisión del equipo. Lo marcado con 🔲 es una decisión pendiente; las metas numéricas son propuestas a validar con el EDA de la Fase 2.
 
 ---
@@ -31,10 +33,10 @@ _En el curso, los compañeros de otros grupos actuarán como stakeholders en las
 
 | # | Objetivo | Indicador de negocio | Valor actual | Meta |
 |---|---|---|---|---|
-| **O1** | Identificar los aeropuertos con mayor incidencia de retrasos | % de llegadas retrasadas por aeropuerto (≥ 15 min) | Línea base en F2 | Identificar el top 10 y explicar al menos el 70 % de su retraso por causa |
-| **O2** | Determinar patrones estacionales en los vuelos | Variación del % de retraso por mes, día de la semana, hora y festivo | Línea base en F2 | Detectar los picos con diferencias estadísticamente significativas |
-| **O3** | Calcular qué aerolíneas presentan mejor desempeño puntual | On-Time Performance (OTP) por aerolínea y año | Línea base en F2 | Ranking anual 2012–2022 y su tendencia |
-| **O4** | Analizar el impacto del clima y la geografía en los retrasos | Minutos de retraso por causa (`WeatherDelay`, `NASDelay`) y su relación con variables climáticas | Línea base en F2 | Cuantificar la relación clima–retraso por región |
+| **O1** | Identificar los aeropuertos con mayor incidencia de retrasos | % de llegadas retrasadas por aeropuerto (≥ 15 min) | 16.9 % en todo el país (2012) | Identificar el top 10 y explicar al menos el 70 % de su retraso por causa |
+| **O2** | Determinar patrones estacionales en los vuelos | Variación del % de retraso por mes, día de la semana, hora y festivo | 76.0 % (jul) a 86.3 % (abr) de puntualidad en 2012 | Detectar los picos con diferencias estadísticamente significativas |
+| **O3** | Calcular qué aerolíneas presentan mejor desempeño puntual | On-Time Performance (OTP) por aerolínea y año | 81.85 % (2012) | Ranking anual 2012–2022 y su tendencia |
+| **O4** | Analizar el impacto del clima y la geografía en los retrasos | Minutos de retraso por causa (`WeatherDelay`, `NASDelay`) y su relación con variables climáticas | Clima extremo: 4.0 % de los minutos (2012) | Cuantificar la relación clima–retraso por región |
 | **O5** | Medir el impacto de la COVID-19 y la recuperación del sector (2020–2022) | Variación del volumen de vuelos, la tasa de cancelación y el OTP respecto a 2019 | — | Caracterizar la caída y la recuperación por aerolínea y aeropuerto |
 | **O6** | Anticipar qué vuelos llegarán con retraso | Recall y F1 de la clase "retrasado" | Línea base del modelo trivial | Superar al modelo de referencia (ver §3.4) |
 

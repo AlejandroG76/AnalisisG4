@@ -1,0 +1,347 @@
+{
+ "particion": "2012: ene-ago / sep-oct / nov-dic",
+ "n": [
+  4052797,
+  985262,
+  967322
+ ],
+ "pct_retrasados": [
+  16.8,
+  16.61,
+  17.63
+ ],
+ "prueba": {
+  "Ref. 1: nunca retrasado": {
+   "VN": 796761,
+   "FP": 0,
+   "FN": 170561,
+   "VP": 0,
+   "exactitud": 0.8237,
+   "precision": 0,
+   "recall": 0.0,
+   "F1": 0
+  },
+  "Ref. 2: ruta × franja > 30%": {
+   "VN": 745944,
+   "FP": 50817,
+   "FN": 148407,
+   "VP": 22154,
+   "exactitud": 0.794,
+   "precision": 0.3036,
+   "recall": 0.1299,
+   "F1": 0.1819
+  },
+  "Regresión logística": {
+   "VN": 481856,
+   "FP": 314905,
+   "FN": 75398,
+   "VP": 95163,
+   "exactitud": 0.5965,
+   "precision": 0.2321,
+   "recall": 0.5579,
+   "F1": 0.3278,
+   "AUC": 0.6157,
+   "PR_AUC": 0.2479
+  },
+  "Random Forest": {
+   "VN": 511509,
+   "FP": 285252,
+   "FN": 78752,
+   "VP": 91809,
+   "exactitud": 0.6237,
+   "precision": 0.2435,
+   "recall": 0.5383,
+   "F1": 0.3353,
+   "AUC": 0.6281,
+   "PR_AUC": 0.261
+  },
+  "Gradient Boosting": {
+   "VN": 504250,
+   "FP": 292511,
+   "FN": 78194,
+   "VP": 92367,
+   "exactitud": 0.6168,
+   "precision": 0.24,
+   "recall": 0.5415,
+   "F1": 0.3326,
+   "AUC": 0.6221,
+   "PR_AUC": 0.2586
+  }
+ },
+ "validacion": {
+  "Regresión logística": {
+   "VN": 497335,
+   "FP": 324307,
+   "FN": 61352,
+   "VP": 102268,
+   "exactitud": 0.6086,
+   "precision": 0.2397,
+   "recall": 0.625,
+   "F1": 0.3466,
+   "AUC": 0.6594,
+   "PR_AUC": 0.2693
+  },
+  "Random Forest": {
+   "VN": 537777,
+   "FP": 283865,
+   "FN": 67458,
+   "VP": 96162,
+   "exactitud": 0.6434,
+   "precision": 0.253,
+   "recall": 0.5877,
+   "F1": 0.3538,
+   "AUC": 0.6691,
+   "PR_AUC": 0.281
+  },
+  "Gradient Boosting": {
+   "VN": 526471,
+   "FP": 295171,
+   "FN": 65105,
+   "VP": 98515,
+   "exactitud": 0.6343,
+   "precision": 0.2502,
+   "recall": 0.6021,
+   "F1": 0.3535,
+   "AUC": 0.6677,
+   "PR_AUC": 0.2799
+  }
+ },
+ "umbral": {
+  "Regresión logística": 0.166,
+  "Random Forest": 0.1799,
+  "Gradient Boosting": 0.176
+ },
+ "elegido": "Random Forest",
+ "por_mes_prueba": {
+  "11": {
+   "VN": 265943,
+   "FP": 152425,
+   "FN": 28910,
+   "VP": 34924,
+   "exactitud": 0.6239,
+   "precision": 0.1864,
+   "recall": 0.5471,
+   "F1": 0.2781,
+   "AUC": 0.63,
+   "PR_AUC": 0.2065
+  },
+  "12": {
+   "VN": 245737,
+   "FP": 132656,
+   "FN": 49878,
+   "VP": 56849,
+   "exactitud": 0.6237,
+   "precision": 0.3,
+   "recall": 0.5327,
+   "F1": 0.3838,
+   "AUC": 0.6292,
+   "PR_AUC": 0.3159
+  }
+ },
+ "por_aerolinea_prueba": {
+  "AA": {
+   "VN": 36321,
+   "FP": 30759,
+   "FN": 6992,
+   "VP": 11228,
+   "exactitud": 0.5574,
+   "precision": 0.2674,
+   "recall": 0.6162,
+   "F1": 0.373,
+   "AUC": 0.6137,
+   "PR_AUC": 0.2855
+  },
+  "AS": {
+   "VN": 18080,
+   "FP": 2234,
+   "FN": 2666,
+   "VP": 589,
+   "exactitud": 0.7921,
+   "precision": 0.2086,
+   "recall": 0.181,
+   "F1": 0.1938,
+   "AUC": 0.58,
+   "PR_AUC": 0.1871
+  },
+  "B6": {
+   "VN": 15372,
+   "FP": 14054,
+   "FN": 3131,
+   "VP": 5707,
+   "exactitud": 0.5509,
+   "precision": 0.2888,
+   "recall": 0.6457,
+   "F1": 0.3991,
+   "AUC": 0.6135,
+   "PR_AUC": 0.304
+  },
+  "DL": {
+   "VN": 88281,
+   "FP": 15158,
+   "FN": 10547,
+   "VP": 2904,
+   "exactitud": 0.7801,
+   "precision": 0.1608,
+   "recall": 0.2159,
+   "F1": 0.1843,
+   "AUC": 0.5789,
+   "PR_AUC": 0.1471
+  },
+  "EV": {
+   "VN": 37543,
+   "FP": 55947,
+   "FN": 6027,
+   "VP": 17941,
+   "exactitud": 0.4724,
+   "precision": 0.2428,
+   "recall": 0.7485,
+   "F1": 0.3667,
+   "AUC": 0.6245,
+   "PR_AUC": 0.3031
+  },
+  "F9": {
+   "VN": 3532,
+   "FP": 5603,
+   "FN": 807,
+   "VP": 2617,
+   "exactitud": 0.4896,
+   "precision": 0.3184,
+   "recall": 0.7643,
+   "F1": 0.4495,
+   "AUC": 0.6171,
+   "PR_AUC": 0.3615
+  },
+  "FL": {
+   "VN": 20660,
+   "FP": 7479,
+   "FN": 2712,
+   "VP": 1372,
+   "exactitud": 0.6837,
+   "precision": 0.155,
+   "recall": 0.3359,
+   "F1": 0.2121,
+   "AUC": 0.5703,
+   "PR_AUC": 0.1603
+  },
+  "HA": {
+   "VN": 10692,
+   "FP": 604,
+   "FN": 577,
+   "VP": 172,
+   "exactitud": 0.902,
+   "precision": 0.2216,
+   "recall": 0.2296,
+   "F1": 0.2256,
+   "AUC": 0.7109,
+   "PR_AUC": 0.1434
+  },
+  "MQ": {
+   "VN": 44599,
+   "FP": 14945,
+   "FN": 8869,
+   "VP": 4166,
+   "exactitud": 0.6719,
+   "precision": 0.218,
+   "recall": 0.3196,
+   "F1": 0.2592,
+   "AUC": 0.5585,
+   "PR_AUC": 0.2131
+  },
+  "OO": {
+   "VN": 55769,
+   "FP": 23246,
+   "FN": 10504,
+   "VP": 9181,
+   "exactitud": 0.6581,
+   "precision": 0.2831,
+   "recall": 0.4664,
+   "F1": 0.3524,
+   "AUC": 0.6215,
+   "PR_AUC": 0.2926
+  },
+  "UA": {
+   "VN": 24698,
+   "FP": 43542,
+   "FN": 3271,
+   "VP": 10741,
+   "exactitud": 0.4309,
+   "precision": 0.1979,
+   "recall": 0.7666,
+   "F1": 0.3145,
+   "AUC": 0.597,
+   "PR_AUC": 0.2172
+  },
+  "US": {
+   "VN": 45230,
+   "FP": 10931,
+   "FN": 6358,
+   "VP": 2511,
+   "exactitud": 0.7341,
+   "precision": 0.1868,
+   "recall": 0.2831,
+   "F1": 0.2251,
+   "AUC": 0.5887,
+   "PR_AUC": 0.1784
+  },
+  "VX": {
+   "VN": 4533,
+   "FP": 3144,
+   "FN": 589,
+   "VP": 908,
+   "exactitud": 0.5931,
+   "precision": 0.2241,
+   "recall": 0.6065,
+   "F1": 0.3273,
+   "AUC": 0.6296,
+   "PR_AUC": 0.2403
+  },
+  "WN": {
+   "VN": 90417,
+   "FP": 55552,
+   "FN": 13534,
+   "VP": 21121,
+   "exactitud": 0.6175,
+   "precision": 0.2755,
+   "recall": 0.6095,
+   "F1": 0.3794,
+   "AUC": 0.6569,
+   "PR_AUC": 0.2908
+  },
+  "YV": {
+   "VN": 15953,
+   "FP": 1883,
+   "FN": 2204,
+   "VP": 615,
+   "exactitud": 0.8021,
+   "precision": 0.2462,
+   "recall": 0.2182,
+   "F1": 0.2313,
+   "AUC": 0.6234,
+   "PR_AUC": 0.2023
+  }
+ },
+ "retraso_real_por_decil": {
+  "1": 8.15,
+  "2": 10.93,
+  "3": 12.72,
+  "4": 14.57,
+  "5": 15.91,
+  "6": 17.35,
+  "7": 18.74,
+  "8": 21.38,
+  "9": 25.18,
+  "10": 31.4
+ },
+ "importancia_caida_AUC": {
+  "h_destino_hora": 0.0214,
+  "h_ruta": 0.016,
+  "h_aerolinea_origen": 0.0127,
+  "h_origen_hora": 0.0123,
+  "h_aerolinea": 0.0062,
+  "hora_salida": 0.006,
+  "DayOfWeek": 0.0044,
+  "Distance": 0.0027,
+  "CRSElapsedTime": 0.0002,
+  "es_festivo": -0.0002
+ }
+}

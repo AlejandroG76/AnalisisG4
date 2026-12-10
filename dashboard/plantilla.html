@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puntualidad aérea</title>
+<style>
+:root{--fondo:#f9f9f9;--caja:#fff;--tinta:#191919;--tinta2:#666;--linea:#e7e7e7;--s1:#257de0;--s2:#f47230;--bajo:#84b9f3;--alto:#0e3d7e}
+@media(prefers-color-scheme:dark){:root{--fondo:#0b0b0b;--caja:#191919;--tinta:#efefef;--tinta2:#9c9c9c;--linea:#303030;--s1:#338ced;--s2:#e76624;--bajo:#1757ac;--alto:#cce3fd}}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.4 system-ui,sans-serif;padding:20px 16px}
+main{max-width:1180px;margin:auto}h1{font-size:24px;margin:0}h2{font-size:15px;margin:0}p{margin:2px 0;color:var(--tinta2);font-size:13px}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}label{font-size:12px;color:var(--tinta2);display:grid;gap:3px}
+select,button{font:inherit;padding:6px 8px;background:var(--caja);color:var(--tinta);border:1px solid var(--linea);border-radius:6px;max-width:240px}button{align-self:end;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.caja{background:var(--caja);border:1px solid var(--linea);border-radius:8px;padding:14px;min-width:0}
+.kpi b{display:block;font-size:26px;font-weight:600}.kpi span{font-size:12px;color:var(--tinta2)}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:800px){.rejilla{grid-template-columns:1fr}}
+svg{width:100%;display:block;margin-top:8px}svg text{fill:var(--tinta);font-size:12px}svg .t2{fill:var(--tinta2)}
+.ley{display:flex;gap:14px;font-size:12px;color:var(--tinta2);margin-top:6px}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#tip{position:fixed;pointer-events:none;background:var(--tinta);color:var(--caja);font-size:12px;padding:6px 9px;border-radius:6px;display:none;white-space:pre-line;max-width:260px}
+[data-t]:hover{opacity:.75}
+</style></head><body><main>
+<h1>Puntualidad aérea en EE. UU.</h1><p id="sub"></p>
+<div class="filtros">
+<label>Desde<select id="desde"></select></label><label>Hasta<select id="hasta"></select></label>
+<label>Aerolínea<select id="aer"></select></label><label>Aeropuerto de llegada<select id="apt"></select></label>
+<button id="limpiar">Quitar filtros</button></div>
+<section class="kpis" id="kpis"></section>
+<section class="rejilla">
+<div class="caja"><h2>Puntualidad por aerolínea</h2><p>% de vuelos programados que llegaron con menos de 15 min de retraso</p><div id="g1"></div></div>
+<div class="caja"><h2>Aeropuertos con más llegadas retrasadas</h2><p id="p5"></p><div id="g5"></div></div>
+<div class="caja" style="grid-column:1/-1"><h2>Mapa por aeropuerto de llegada</h2><p>Tamaño: vuelos. Color: % de llegadas retrasadas. Sin los territorios del Pacífico.</p><div class="ley"><span><i style="background:var(--bajo)"></i>10% o menos</span><span><i style="background:color-mix(in oklab,var(--bajo),var(--alto))"></i>20%</span><span><i style="background:var(--alto)"></i>30% o más</span></div><div id="g2"></div></div>
+<div class="caja"><h2>Distribución de los retrasos</h2><p>% de los vuelos programados</p><div id="g3"></div></div>
+<div class="caja"><h2>Duración programada y real</h2><p>Minutos promedio por vuelo completado. El eje no empieza en cero.</p><div class="ley"><span><i style="background:var(--s1)"></i>Programada</span><span><i style="background:var(--s2)"></i>Real</span></div><div id="g4"></div></div>
+<div class="caja" style="grid-column:1/-1"><h2>Causas del retraso</h2><p>% de los minutos de retraso en vuelos con 15 min o más</p><div id="g6"></div></div>
+</section>
+<p style="margin-top:14px">Fuente: BTS TranStats (copia pública de ClickHouse, 29/05/2022). Puntualidad según el DOT: los cancelados y desviados cuentan como no puntuales.</p>
+</main><div id="tip"></div>
+<script>
+const D=/*DATOS*/null,$=i=>document.getElementById(i),K=Object.fromEntries(D.medidas.map((m,i)=>[m,i+3]));
+const num=n=>n.toLocaleString('es'),pc=(a,b)=>b?a/b*100:0,f1=n=>n.toFixed(1),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const NM='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),mes=m=>NM[+m.slice(5)-1]+' '+m.slice(0,4);
+const op=(el,l,todos)=>el.innerHTML=(todos?`<option value="">${todos}</option>`:'')+l.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('');
+op($('desde'),D.meses.map((m,i)=>[i,mes(m)]));op($('hasta'),D.meses.map((m,i)=>[i,mes(m)]));
+op($('aer'),D.aerolineas.map((a,i)=>[i,a]),'Todas');op($('apt'),D.aeropuertos.map((a,i)=>[i,a[0]+' · '+a[1]]),'Todos');
+$('hasta').value=D.meses.length-1;$('sub').textContent='Vuelos domésticos, '+D.rango;
+const suma=(filas,k)=>{const r=new Map();for(const f of filas){const c=k(f);let s=r.get(c);if(!s)r.set(c,s=new Array(f.length).fill(0));for(let i=3;i<f.length;i++)s[i]+=f[i]}return r};
+const tarde=s=>s[K.leves]+s[K.moderados]+s[K.severos],pt=s=>pc(tarde(s),s[K.completados]);
+function barras(id,datos,max){const W=520,h=25,x0=165,w=W-x0-55;max=max||Math.max(...datos.map(d=>d.v),1);
+ $(id).innerHTML=datos.length?`<svg viewBox="0 0 ${W} ${datos.length*h+4}">`+datos.map((d,i)=>`<g data-t="${esc(d.t)}"><rect x="0" y="${i*h}" width="${W}" height="${h}" fill="transparent"/><text x="${x0-8}" y="${i*h+17}" text-anchor="end">${esc(d.n)}</text><rect x="${x0}" y="${i*h+4}" width="${Math.max(d.v/max*w,1)}" height="17" rx="3" fill="var(--s1)"/><text x="${x0+d.v/max*w+6}" y="${i*h+17}">${f1(d.v)}%</text></g>`).join('')+'</svg>':'<p>Sin vuelos con estos filtros.</p>'}
+function pinta(){
+ let a=+$('desde').value,b=+$('hasta').value;if(a>b)[a,b]=[b,a];const al=$('aer').value,ap=$('apt').value;
+ const F=D.filas.filter(f=>f[0]>=a&&f[0]<=b&&(al===''||f[1]==al)&&(ap===''||f[2]==ap));
+ const T=suma(F,()=>0).get(0)||new Array(D.medidas.length+3).fill(0),v=T[K.vuelos],hay=F.length>0;
+ $('kpis').innerHTML=[['Vuelos programados',num(v)],['Puntualidad',hay?f1(pc(T[K.puntuales],v))+'%':'–'],['Llegadas retrasadas',hay?f1(pt(T))+'%':'–'],['Cancelados',hay?f1(pc(T[K.cancelados],v))+'%':'–'],['Retraso medio por llegada',T[K.completados]?f1(T[K.min_retraso]/T[K.completados])+' min':'–']].map(([n,x])=>`<div class="caja kpi"><span>${n}</span><b>${x}</b></div>`).join('');
+ const fila=(n,x,s)=>({n,v:x,t:`${n}\n${f1(x)}% · ${num(s[K.vuelos])} vuelos`});
+ barras('g1',[...suma(F,f=>f[1])].map(([i,s])=>fila(D.aerolineas[i],pc(s[K.puntuales],s[K.vuelos]),s)).sort((x,y)=>y.v-x.v),100);
+ const A=[...suma(F,f=>f[2])],min=ap!==''?0:Math.max(1,Math.round(v/610));
+ $('p5').textContent=ap!==''?'% de llegadas con 15 min o más de retraso':`Los 10 peores con al menos ${num(min)} vuelos en la selección`;
+ barras('g5',A.filter(([,s])=>s[K.vuelos]>=min).map(([i,s])=>fila(D.aeropuertos[i][0]+' · '+D.aeropuertos[i][1].split(',')[0].slice(0,15),pt(s),s)).sort((x,y)=>y.v-x.v).slice(0,10));
+ const px=l=>(l+170)/106*1000+5,py=l=>(72-l)/56*560,mx=Math.max(...A.map(([,s])=>s[K.vuelos]),1);
+ $('g2').innerHTML='<svg viewBox="0 0 1010 570">'+A.filter(([i])=>D.aeropuertos[i][3]<0&&D.aeropuertos[i][2]>16).sort((x,y)=>y[1][K.vuelos]-x[1][K.vuelos]).map(([i,s])=>{const p=D.aeropuertos[i],t=Math.max(0,Math.min(1,(pt(s)-10)/20)),r=3+15*Math.sqrt(s[K.vuelos]/mx);return `<circle cx="${px(p[3])}" cy="${py(p[2])}" r="${r}" fill="color-mix(in oklab,var(--alto) ${t*100}%,var(--bajo))" stroke="var(--caja)" stroke-width="1.5" data-t="${esc(p[0]+' · '+p[1]+'\n'+f1(pt(s))+'% retrasadas · '+num(s[K.vuelos])+' vuelos')}"/>`}).join('')+'</svg>';
+ barras('g3',hay?[['A tiempo',K.puntuales],['Leve (15-44 min)',K.leves],['Moderado (45-119)',K.moderados],['Severo (120+)',K.severos],['Cancelado',K.cancelados],['Desviado',K.desviados]].map(([n,k])=>({n,v:pc(T[k],v),t:`${n}\n${num(T[k])} vuelos`})):[],100);
+ const C=['min_aerolinea','min_avion_previo','min_nas','min_clima','min_seguridad'],NC=['Aerolínea','Avión anterior tarde','Sistema aéreo (NAS)','Clima extremo','Seguridad'],tc=C.reduce((s,c)=>s+T[K[c]],0);
+ barras('g6',tc?C.map((c,i)=>({n:NC[i],v:pc(T[K[c]],tc),t:`${NC[i]}\n${num(T[K[c]])} minutos`})).sort((x,y)=>y.v-x.v):[]);
+ const L=[...suma(F,f=>f[0])].sort((x,y)=>x[0]-y[0]).filter(([,s])=>s[K.completados]).map(([m,s])=>[m,s[K.min_programados]/s[K.completados],s[K.min_reales]/s[K.completados]]);
+ if(!L.length){$('g4').innerHTML='<p>Sin vuelos con estos filtros.</p>';return}
+ const ys=L.flatMap(l=>[l[1],l[2]]),lo=Math.floor((Math.min(...ys)-2)/5)*5,hi=Math.ceil((Math.max(...ys)+2)/5)*5,X=i=>L.length>1?40+i/(L.length-1)*465:270,Y=q=>190-(q-lo)/(hi-lo)*175,paso=Math.ceil(L.length/8);
+ let g='';for(let q=0;q<=2;q++){const z=lo+(hi-lo)*q/2;g+=`<line x1="34" x2="515" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--linea)"/><text class="t2" x="28" y="${Y(z)+4}" text-anchor="end">${Math.round(z)}</text>`}
+ [1,2].forEach(k=>{g+=`<polyline fill="none" stroke="var(--s${k})" stroke-width="2" points="${L.map((l,i)=>X(i)+','+Y(l[k])).join(' ')}"/>`+L.map((l,i)=>`<circle cx="${X(i)}" cy="${Y(l[k])}" r="4" fill="var(--s${k})"/>`).join('')});
+ L.forEach((l,i)=>{if(i%paso==0)g+=`<text class="t2" x="${X(i)}" y="212" text-anchor="middle">${mes(D.meses[l[0]]).slice(0,3)}</text>`;g+=`<rect x="${X(i)-18}" y="10" width="36" height="185" fill="transparent" data-t="${mes(D.meses[l[0]])}\nProgramada: ${f1(l[1])} min\nReal: ${f1(l[2])} min"/>`});
+ $('g4').innerHTML=`<svg viewBox="0 0 520 220">${g}</svg>`}
+['desde','hasta','aer','apt'].forEach(i=>$(i).onchange=pinta);
+$('limpiar').onclick=()=>{$('desde').value=0;$('hasta').value=D.meses.length-1;$('aer').value=$('apt').value='';pinta()};
+document.addEventListener('mousemove',e=>{const o=e.target.closest('[data-t]'),t=$('tip');if(!o){t.style.display='none';return}t.textContent=o.dataset.t;t.style.display='block';t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.max(8,Math.min(e.clientY+12,innerHeight-t.offsetHeight-8))+'px'});
+pinta();
+</script></body></html>

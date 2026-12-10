@@ -2,7 +2,7 @@
 
 Grupo 4 · Fuente: BTS *Reporting Carrier On-Time Performance (1987–present)* · Versión 0.1 · Responsable: Data Administrator
 
-El archivo mensual de BTS trae unas 110 columnas. Seleccionamos **56**, organizadas en las 8 categorías que pide el enunciado. La lista de columnas que usa el código está en [etl/columnas.py](../../etl/columnas.py) y debe coincidir con este documento.
+El archivo mensual de BTS trae unas 110 columnas. Seleccionamos **56**, organizadas en las 9 categorías que pide el enunciado. La lista de columnas que usa el código está en [etl/columnas.py](../../etl/columnas.py) y debe coincidir con este documento.
 
 **Criterios de selección:**
 1. La columna responde a alguna pregunta de negocio (PN-01 a PN-12) o alimenta un KPI (K1–K10).

@@ -20,7 +20,7 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 │   ├── raw/                 # ZIP originales de BTS sin tocar + manifiesto_descargas.csv
 │   ├── external/            # Lookup tables BTS, aeropuertos FAA, clima, festivos
 │   ├── interim/             # bts_mensual/On_Time_YYYY_MM.parquet (56 columnas) y otros intermedios
-│   └── processed/           # Dataset final limpio (versionado: flights_clean_vX.Y.parquet)
+│   └── processed/           # Dataset final limpio (versionado: flights_clean_vX.Y/)
 ├── docs/                    # Documentación CRISP-DM, una carpeta por fase
 │   ├── 00_gobierno_datos.md
 │   ├── 01_business_understanding/
@@ -42,18 +42,19 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 
 ## Estado por fase
 
+Datos actuales: **2012** (6,096,762 vuelos). Los demás años se añadirán después.
+
 | Fase | Peso | Estado |
 |---|---|---|
-| 1. Business Understanding | 10% | 🟡 Borrador |
-| 2. Data Understanding | 15% | ⚪ Pendiente |
-| 3. Data Preparation | 20% | ⚪ Pendiente |
-| 4. Modelo en Estrella | 20% | ⚪ Pendiente |
-| 5. Evaluation | — | ⚪ Pendiente |
-| 6. Deployment / Dashboard | 15% | ⚪ Pendiente |
-| Análisis final e insights | 20% | ⚪ Pendiente |
+| 1. Business Understanding | 10% | 🟡 Borrador; faltan nombres y fechas |
+| 2. Data Understanding | 15% | 🟡 Hecho con 2012 |
+| 3. Data Preparation | 20% | 🟡 Hecho con 2012; falta clima |
+| 4. Modelo en Estrella | 20% | 🟡 Cargado con 2012; falta revisión del BI Analyst |
+| 5. Evaluation e insights | 20% | 🟡 Hecho con 2012 |
+| 6. Dashboard | 15% | 🟡 Prototipo; falta publicarlo en Looker Studio |
 
 ## Cómo contribuir
 
 Lee [docs/00_gobierno_datos.md](docs/00_gobierno_datos.md) antes del primer commit: convenciones de nombres, ramas, versionado de datos y checklist de calidad.
 
-_El manual técnico de instalación se completará en la Fase 6._
+Instalación y ejecución: [manual técnico](docs/06_deployment/manual_tecnico.md).

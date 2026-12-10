@@ -24,7 +24,7 @@ Definiciones con los campos del BTS. "Operados" = vuelos no cancelados.
 
 | ID | KPI | Fórmula | Campos BTS | Objetivo |
 |---|---|---|---|---|
-| K1 | **On-Time Performance (OTP)** | vuelos con `ArrDel15 = 0` ÷ vuelos operados no desviados | `ArrDel15`, `Cancelled`, `Diverted` | O1, O3 |
+| K1 | **On-Time Performance (OTP)** | vuelos con `ArrDel15 = 0` ÷ vuelos programados (definición del DOT: cancelados y desviados cuentan como no puntuales) | `ArrDel15`, `Cancelled`, `Diverted` | O1, O3 |
 | K2 | **% de salidas retrasadas** | vuelos con `DepDel15 = 1` ÷ vuelos operados | `DepDel15` | O1, O2 |
 | K3 | **Tasa de cancelación** | `SUM(Cancelled)` ÷ vuelos programados | `Cancelled`, `CancellationCode` | O3, O5 |
 | K4 | **Tasa de desvío** | `SUM(Diverted)` ÷ vuelos programados | `Diverted` | O3 |
@@ -40,20 +40,20 @@ Definiciones con los campos del BTS. "Operados" = vuelos no cancelados.
 | ID | Requerimiento | Prioridad | Fase | Rol |
 |---|---|---|---|---|
 | RA-01 | Descargar los 132 meses (2012–2022) con las columnas seleccionadas | Alta | F2 | DE |
-| RA-02 | Diccionario de datos con tipo, descripción, dominio, % de nulos y justificación de cada columna | Alta | F2 | DA dm |
-| RA-03 | Informe de calidad: nulos, duplicados, inválidos, outliers, cambios de esquema | Alta | F2 | DA dm |
+| RA-02 | Diccionario de datos con tipo, descripción, dominio, % de nulos y justificación de cada columna | Alta | F2 | Adm |
+| RA-03 | Informe de calidad: nulos, duplicados, inválidos, outliers, cambios de esquema | Alta | F2 | Adm |
 | RA-04 | Unir los códigos de aerolínea y aeropuerto con las BTS Lookup Tables | Alta | F3 | DE |
 | RA-05 | Convertir las horas locales `hhmm` a timestamps y estandarizarlas a UTC por la zona horaria del aeropuerto | Alta | F3 | DE |
 | RA-06 | Crear columnas derivadas: `retraso_total`, `categoria_retraso`, `semana`, `trimestre`, `es_festivo`, `franja_horaria` | Alta | F3 | DE |
-| RA-07 | Integrar el clima diario en los aeropuertos principales | Media | F3 | DE / DA |
+| RA-07 | Integrar el clima diario en los aeropuertos principales | Media | F3 | DE |
 | RA-08 | Coordenadas lat/long de los aeropuertos para el mapa | Alta | F3 | DE |
-| RA-09 | Modelo estrella en PostgreSQL: `fact_flights` y las dimensiones `dim_airline`, `dim_airport`, `dim_fecha`, `dim_cancelacion` (lookup) | Alta | F4 | BI + DE |
+| RA-09 | Modelo estrella en PostgreSQL: `fact_flights` y las dimensiones `dim_airline`, `dim_airport`, `dim_fecha`, `dim_hora`, `dim_estado`, `dim_cancelacion` (lookup) | Alta | F4 | BI + DE |
 | RA-10 | Tablas agregadas para el dashboard | Alta | F4/F6 | DE |
 | RA-11 | Tres modelos de clasificación con validación temporal y matriz de confusión | Alta | F5 | DAn |
 | RA-12 | Dashboard público con los 6 elementos obligatorios | Alta | F6 | BI |
-| RA-13 | Versionado de datos y scripts, changelog y linaje | Alta | Todas | DA dm |
+| RA-13 | Versionado de datos y scripts, changelog y linaje | Alta | Todas | Adm |
 
-_DA dm = Data Administrator · DAn = Data Analyst · DE = Data Engineer · BI = BI Analyst_
+_Adm = Data Administrator · DAn = Data Analyst · DE = Data Engineer · BI = BI Analyst_
 
 ## 4. Preguntas de negocio
 
