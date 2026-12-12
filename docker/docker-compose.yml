@@ -1,0 +1,44 @@
+# Docker del Grupo 4 — PostgreSQL 16 para el modelo estrella
+# Uso (desde cualquier carpeta):
+#   docker compose -f docker/docker-compose.yml up -d
+#   docker compose -f docker/docker-compose.yml down
+#
+# La PRIMERA vez que se levanta (volumen vacío) ejecuta automáticamente
+# ../docs/04_modelo_estrella/01_modelo_estrella.sql (montado en /docker-entrypoint-initdb.d).
+# Si cambias el DDL, borra el volumen para que se regenere:
+#   docker compose -f docker/docker-compose.yml down -v
+#
+# Conexión: host=localhost port=5432 db=grupo4 user=grupo4 password=grupo4
+# (credenciales de curso; cámbialas si el repo se vuelve público)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: grupo4_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: grupo4
+      POSTGRES_USER: grupo4
+      POSTGRES_PASSWORD: grupo4
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_grupo4:/var/lib/postgresql/data
+      - ../docs/04_modelo_estrella/01_modelo_estrella.sql:/docker-entrypoint-initdb.d/01_modelo_estrella.sql:ro
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=128MB
+      - -c
+      - maintenance_work_mem=512MB
+    shm_size: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grupo4 -d grupo4"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata_grupo4:

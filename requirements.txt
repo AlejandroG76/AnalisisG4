@@ -1,2 +1,4 @@
 pandas>=2.0
 pyarrow>=14.0
+psycopg2-binary>=2.9
+holidays>=0.40
