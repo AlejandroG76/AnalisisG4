@@ -17,7 +17,7 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 
 | Documento | Link |
 |---| -- |
-|Documento CRISP-DM||
+|Documento CRISP-DM| docs/Business Understanding.pdf docs/Canvas Data Product.pdf docs/Informe.pdf|
 |Modelo en estrella (Diagrama - SQL)||
 |Dataset limpio|
 |Dashboard en Looker Studio|https://datastudio.google.com/reporting/42852183-0750-4330-a7e9-df895f1b9998|
