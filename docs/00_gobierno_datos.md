@@ -1,7 +1,5 @@
 # Gobierno de Datos y Convenciones del Proyecto
 
-**Responsable:** Data Administrator · **Versión:** 1.0 · **Aplica a:** todo el equipo
-
 ## 1. Principios
 
 1. **Los datos crudos nunca se modifican.** `data/raw/` es de solo lectura; toda transformación genera un archivo nuevo en `interim/` o `processed/`.
