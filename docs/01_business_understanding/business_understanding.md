@@ -2,8 +2,6 @@
 
 **Grupo 4 · Periodo de análisis: enero 2012 – diciembre 2022** · Versión 0.1 (borrador) · Responsable: Data Administrator
 
-> Borrador para revisión del equipo. Lo marcado con 🔲 es una decisión pendiente; las metas numéricas son propuestas a validar con el EDA de la Fase 2.
-
 ---
 
 ## 1. Determinar los objetivos del negocio
@@ -58,7 +56,6 @@ _En el curso, los compañeros de otros grupos actuarán como stakeholders en las
 ### 2.2 Restricciones
 
 - **Volumen:** son unos 6–7 millones de vuelos por año, unos 65–75 millones de filas en total y más de 20 GB en CSV. Una laptop no puede cargar todo en pandas, y Looker Studio no se conecta bien a una base PostgreSQL local con ese volumen.
-- **Tiempo:** el plazo es el del curso (🔲 fecha de entrega).
 - **Costo:** solo herramientas gratuitas.
 - **Privacidad:** no aplica. Los datos son públicos y agregados a nivel de vuelo, sin información personal.
 - **Disponibilidad:** el clima no está en BTS y hay que integrarlo de una fuente externa. Las causas de retraso solo vienen informadas para vuelos con 15 minutos o más de retraso.
@@ -68,11 +65,11 @@ _En el curso, los compañeros de otros grupos actuarán como stakeholders en las
 | Tipo | Descripción | Mitigación |
 |---|---|---|
 | Supuesto | Los campos del BTS mantienen su definición durante 2012–2022 | Verificar cambios de esquema en F2 |
-| Riesgo | Volumen inmanejable | Ver la decisión de alcance en §2.4 |
+| Riesgo | Volumen inmanejable | Ver la decisión de alcance|
 | Riesgo | El año 2020 distorsiona las tendencias y los modelos | Analizarlo por separado (O5) y excluirlo del entrenamiento |
 | Riesgo | Cruce de clima por aeropuerto incompleto | Limitar el clima a los 30 aeropuertos con más tráfico |
 | Riesgo | Fuga de información en el modelo (por ejemplo, usar `DepDelay` para predecir el retraso de llegada) | Usar solo variables conocidas antes de la salida |
-| Dependencia | El modelo estrella depende del dataset limpio (F3) y el dashboard depende del modelo estrella (F4) | Plan escalonado (§4) |
+| Dependencia | El modelo estrella depende del dataset limpio (F3) y el dashboard depende del modelo estrella (F4) | Plan escalonado|
 
 ### 2.4 ✅ Decisión de alcance: Opción A (aprobada por el equipo)
 
@@ -120,15 +117,13 @@ _En el curso, los compañeros de otros grupos actuarán como stakeholders en las
 - **Referencia 2 (regla):** marcar como retrasado si la tasa histórica de retraso de la combinación ruta × franja horaria supera el 30 %.
 - **Criterios de aceptación (propuestos):**
   1. Al menos un modelo supera a ambas referencias en **F1 de la clase retrasada** con los datos de prueba de 2022.
-  2. AUC-ROC ≥ 0.70 (🔲 ajustar tras el EDA).
+  2. AUC-ROC ≥ 0.70.
   3. Los KPIs del dashboard coinciden con consultas SQL directas a la base (diferencia de 0 %).
   4. Cada objetivo O1–O5 tiene al menos una visualización y un insight documentado.
 
 ---
 
 ## 4. Plan del proyecto
-
-🔲 Fechas por definir con el calendario del curso. S = semana del proyecto.
 
 | Hito | Semana | Entregables | Responsable principal | Validación |
 |---|---|---|---|---|
