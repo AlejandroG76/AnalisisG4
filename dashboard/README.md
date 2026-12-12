@@ -14,10 +14,9 @@ Herramienta: Looker Studio (Data Studio). Diseño previo: [`mockup/`](mockup/).
 | 2. Aeropuertos | ¿Dónde se concentran los retrasos? | Mapa de llegadas retrasadas, los 10 aeropuertos con más retrasos |
 | 3. Patrones y causas | ¿Cuándo y por qué ocurren los retrasos? | Retrasos por mes, mapa de calor día × franja, duración programada vs. real, causas, festivos, clima |
 
-![Resumen](capturas/01_resumen.png)
-![Aeropuertos](capturas/02_aeropuertos.png)
-![Patrones y causas](capturas/03_patrones.png)
-
+![Resumen](Resumen.png)
+![Aeropuertos](Aeropuertos.png)
+![Patrones y causas](Patrones.png)
 ## Filtros
 
 Los tres controles están a nivel de informe y aparecen en todas las páginas.
@@ -74,7 +73,7 @@ Sin filtros, el tablero coincide con los resultados del Data Analyst ([`reports/
 | % puntual 2022 | 78.9 % | 78.9 % |
 | Festivos: Navidad / 4 de julio / Acción de Gracias | 26.6 % / 19.5 % / 14.7 % retrasadas | 26.6 % / 19.5 % / 14.7 % |
 
-![Verificación](capturas/04_verificacion_eda.png)
+![Verificación](Resumen.png)
 
 ## Limitaciones conocidas
 
