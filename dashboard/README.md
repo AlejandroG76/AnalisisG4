@@ -77,15 +77,11 @@ Sin filtros, el tablero coincide con los resultados del Data Analyst ([`reports/
 
 ## Limitaciones conocidas
 
-- **73 vuelos menos que el EDA** (60 de 2020), descartados en el ETL. Pendiente: documentar la regla.
+- **73 vuelos menos que el EDA** (60 de 2020), descartados en el ETL.
 - **Top 10 de aeropuertos:** solo incluye los 95 aeropuertos con 100,000 llegadas o más en 2012–2022 (campo `aeropuerto_grande`), para que no aparezcan aeropuertos con muy pocos vuelos. La lista es fija y no cambia con los filtros.
 - **Mapa:** excluye los territorios (Guam, Saipán, Samoa Americana, Puerto Rico, Islas Vírgenes) para centrar la vista en EE. UU. Cinco aeropuertos no tienen coordenadas (BIH, EAR, IFP, TKI, XWA; 7,340 vuelos).
 - **Clima:** solo los 30 aeropuertos con más tráfico. Faltan 64 días de clima en algún aeropuerto (38,606 vuelos, 0.09 %). El 23 % de los días no reporta nieve y se trata como "sin nieve".
 - **Ranking de aerolíneas:** algunas solo reportaron parte del periodo (por ejemplo, Virgin America o Horizon Air), por lo que no son comparables año a año.
 - **Volumen por año:** la línea "Nivel 2019" es un valor fijo y solo es válida sin filtro de aerolínea o aeropuerto.
 
-## Pendientes
 
-- [ ] Unificar con el EDA los rangos de `categoria_retraso` y el cálculo del ranking de aerolíneas
-- [ ] Validación con usuarios (compañeros de otros grupos)
-- [ ] Manual de usuario
