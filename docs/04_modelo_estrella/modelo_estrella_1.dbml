@@ -21,8 +21,9 @@ Table dim_fecha {
   dia_semana smallint [not null, note: 'DayOfWeek: 1 = lunes, 7 = domingo']
   nombre_dia varchar(10) [not null]
   es_fin_semana boolean [not null]
-  es_festivo boolean [not null, note: 'Librería holidays']
+  es_festivo boolean [not null, note: 'Día exacto del festivo, librería holidays']
   nombre_festivo varchar(60)
+  periodo_festivo varchar(20) [not null, default: 'Día normal', note: 'Ventana de ±3 días: Acción de Gracias, Navidad, 4 de julio o Día normal (igual que el EDA)']
 }
 
 Table dim_hora {

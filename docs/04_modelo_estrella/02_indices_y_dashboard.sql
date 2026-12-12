@@ -2,6 +2,8 @@
 -- 02 · Índices y tablas del dashboard. Ejecutar DESPUÉS de la carga.
 -- Las tablas guardan sumas y conteos. Los porcentajes y promedios se
 -- calculan en Looker Studio: SUM(numerador) / SUM(denominador).
+-- Puntualidad (K1), igual que el EDA: puntuales / completados, es decir,
+-- sin contar los vuelos cancelados ni los desviados.
 -- Si se recargan los datos: REFRESH MATERIALIZED VIEW <nombre>;
 -- =====================================================================
 
@@ -90,15 +92,15 @@ JOIN dim_airline al USING (airline_id)
 JOIN dim_airport ap USING (airport_id);
 
 -- ---------------------------------------------------------------------
--- B. Mes + día de semana + franja (salida programada) + aerolínea + festivo
+-- B. Mes + día de semana + franja (salida programada) + aerolínea +
+--    periodo festivo (ventana de ±3 días, como el EDA)
 -- ---------------------------------------------------------------------
 CREATE MATERIALIZED VIEW agg_dash_patron_horario AS
 SELECT to_date((f.fecha_id / 100)::text, 'YYYYMM') AS mes,
        d.dia_semana, d.nombre_dia,
        h.franja_orden, h.franja_horaria,
        al.nombre_aerolinea, al.codigo_aerolinea,
-       d.es_festivo,
-       coalesce(d.nombre_festivo, 'No festivo')        AS nombre_festivo,
+       d.periodo_festivo,
        count(*)                                        AS vuelos_programados,
        count(*) FILTER (WHERE f.llegada_retrasada = 0) AS vuelos_puntuales,
        count(f.retraso_llegada)                        AS vuelos_completados,
@@ -109,7 +111,7 @@ FROM fact_flights f
 JOIN dim_fecha   d  ON d.fecha_id   = f.fecha_id
 JOIN dim_hora    h  ON h.hora_id    = f.hora_salida_id
 JOIN dim_airline al ON al.airline_id = f.airline_id
-GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9;
+GROUP BY 1, 2, 3, 4, 5, 6, 7, 8;
 
 -- ---------------------------------------------------------------------
 -- C. Día + aeropuerto con clima (solo los aeropuertos de fact_clima_diario)

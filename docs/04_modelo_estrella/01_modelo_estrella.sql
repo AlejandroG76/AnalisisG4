@@ -17,8 +17,11 @@ CREATE TABLE dim_fecha (
   dia_semana     smallint NOT NULL CHECK (dia_semana BETWEEN 1 AND 7), -- 1 = lunes
   nombre_dia     varchar(10) NOT NULL,
   es_fin_semana  boolean NOT NULL,
-  es_festivo     boolean NOT NULL,
-  nombre_festivo varchar(60)
+  es_festivo     boolean NOT NULL,             -- el día exacto del festivo
+  nombre_festivo varchar(60),
+  -- Ventana de ±3 días, igual que el EDA (PN-04): 'Acción de Gracias',
+  -- 'Navidad', '4 de julio' o 'Día normal'
+  periodo_festivo varchar(20) NOT NULL DEFAULT 'Día normal'
 );
 
 CREATE TABLE dim_hora (
