@@ -1,6 +1,6 @@
 # Proyecto Integrador CRISP-DM — Puntualidad Aérea en EE. UU. (2012–2022)
 
-**Curso:** Introducción al Análisis de Datos · **Grupo 4** · **Fuente:** BTS TranStats — *Reporting Carrier On-Time Performance (1987–present)*
+**Curso:** Introducción al Análisis de Datos · **Grupo 4** · **Fuente:** BTS TranStats
 
 Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de EE. UU.: limpieza y ETL, modelo en estrella en PostgreSQL (Docker), análisis exploratorio, modelos de clasificación de retrasos y dashboard público.
 
@@ -8,10 +8,10 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 
 | Rol | Integrante | Responsabilidades |
 |---|---|---|
-| Data Administrator | _(nombre)_ | Depuración, diccionario de datos, metadatos, versionado, gobierno de datos. Lidera la documentación CRISP-DM |
-| BI Analyst | _(nombre)_ | Modelo dimensional, KPIs, mockups/wireframes, dashboard, validación con stakeholders |
-| Data Analyst | _(nombre)_ | EDA, análisis descriptivo y correlacional, modelos, insights y conclusiones |
-| Data Engineer | _(nombre)_ | Docker + PostgreSQL, modelo estrella en SQL, pipelines ETL |
+| Data Administrator | Erwin Alejandro Garcia Barrera | Depuración, diccionario de datos, metadatos, versionado, gobierno de datos. Lidera la documentación CRISP-DM |
+| BI Analyst | Bryan Vladimir Hernandez del Cid | Modelo dimensional, KPIs, mockups/wireframes, dashboard, validación con stakeholders |
+| Data Analyst | Wilson Eduardo Perez Echeverria | EDA, análisis descriptivo y correlacional, modelos, insights y conclusiones |
+| Data Engineer | Bernald Renato Pastor Peren | Docker + PostgreSQL, modelo estrella en SQL, pipelines ETL |
 
 ## Estructura del repositorio
 
@@ -39,21 +39,3 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 ├── docker/                  # docker-compose y configuración de la base
 └── reports/figures/         # Gráficos exportados para el documento final
 ```
-
-## Estado por fase
-
-| Fase | Peso | Estado |
-|---|---|---|
-| 1. Business Understanding | 10% | 🟡 Borrador |
-| 2. Data Understanding | 15% | ⚪ Pendiente |
-| 3. Data Preparation | 20% | ⚪ Pendiente |
-| 4. Modelo en Estrella | 20% | ⚪ Pendiente |
-| 5. Evaluation | — | ⚪ Pendiente |
-| 6. Deployment / Dashboard | 15% | ⚪ Pendiente |
-| Análisis final e insights | 20% | ⚪ Pendiente |
-
-## Cómo contribuir
-
-Lee [docs/00_gobierno_datos.md](docs/00_gobierno_datos.md) antes del primer commit: convenciones de nombres, ramas, versionado de datos y checklist de calidad.
-
-_El manual técnico de instalación se completará en la Fase 6._
