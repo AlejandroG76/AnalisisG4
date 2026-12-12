@@ -13,6 +13,14 @@ Solución analítica completa (CRISP-DM) sobre 11 años de vuelos domésticos de
 | Data Analyst | Wilson Eduardo Perez Echeverria | EDA, análisis descriptivo y correlacional, modelos, insights y conclusiones |
 | Data Engineer | Bernald Renato Pastor Peren | Docker + PostgreSQL, modelo estrella en SQL, pipelines ETL |
 
+## Entregables
+
+Documento CRISP-DM
+Modelo en estrella (Diagrama - SQL)
+Dataset limpio
+Dashboard en Looker Studio https://datastudio.google.com/reporting/42852183-0750-4330-a7e9-df895f1b9998
+Presentación final
+
 ## Estructura del repositorio
 
 ```
