@@ -1,0 +1,137 @@
+// Modelo dimensional - Puntualidad aérea EE. UU. 2012-2022 (Grupo 4)
+// Grano de fact_flights: 1 fila = 1 vuelo programado (incluye cancelados y desviados)
+// Entre comillas simples: columna BTS de origen o regla de cálculo
+
+Project AnalisisG4 {
+  database_type: 'PostgreSQL'
+  Note: 'Constelación: fact_flights y fact_clima_diario comparten dim_fecha y dim_airport'
+}
+
+// ---------- DIMENSIONES ----------
+
+Table dim_fecha {
+  fecha_id integer [pk, note: 'Formato YYYYMMDD']
+  fecha date [not null, unique, note: 'FlightDate']
+  anio smallint [not null, note: 'Year']
+  trimestre smallint [not null, note: 'Quarter']
+  mes smallint [not null, note: 'Month']
+  nombre_mes varchar(12) [not null]
+  semana smallint [not null, note: 'Semana ISO, derivada']
+  dia_mes smallint [not null, note: 'DayofMonth']
+  dia_semana smallint [not null, note: 'DayOfWeek: 1 = lunes, 7 = domingo']
+  nombre_dia varchar(10) [not null]
+  es_fin_semana boolean [not null]
+  es_festivo boolean [not null, note: 'Librería holidays']
+  nombre_festivo varchar(60)
+}
+
+Table dim_hora {
+  hora_id smallint [pk, note: '0 a 23. La hora 2400 de BTS se carga como 0']
+  etiqueta varchar(13) [not null, note: 'Ejemplo: 06:00-06:59']
+  franja_horaria varchar(12) [not null, note: 'Madrugada 0-5, Mañana 6-11, Tarde 12-17, Noche 18-23']
+  franja_orden smallint [not null, note: '1 a 4, para ordenar']
+}
+
+Table dim_airline {
+  airline_id integer [pk, increment]
+  codigo_aerolinea varchar(10) [not null, unique, note: 'Reporting_Airline']
+  dot_id integer [not null, note: 'DOT_ID_Reporting_Airline']
+  nombre_aerolinea varchar(120) [not null, note: 'Lookup L_UNIQUE_CARRIERS']
+}
+
+Table dim_airport {
+  airport_id integer [pk, note: 'OriginAirportID / DestAirportID']
+  codigo_iata char(3) [not null, note: 'Origin / Dest']
+  nombre_aeropuerto varchar(150) [not null, note: 'Lookup L_AIRPORT_ID']
+  ciudad varchar(100) [not null, note: 'OriginCityName / DestCityName']
+  estado char(2) [not null, note: 'OriginState / DestState']
+  region varchar(30) [note: 'Derivada del estado, para el objetivo O4']
+  latitud decimal(9,6) [note: 'Fuente externa, para el mapa']
+  longitud decimal(9,6) [note: 'Fuente externa, para el mapa']
+  zona_horaria varchar(40) [note: 'Fuente externa, para convertir a UTC']
+}
+
+Table dim_cancelacion {
+  cancelacion_id smallint [pk]
+  codigo_cancelacion char(1) [not null, unique, note: 'CancellationCode A, B, C, D. N = No aplica']
+  motivo varchar(60) [not null, note: 'Lookup L_CANCELLATION']
+}
+
+// ---------- HECHOS ----------
+
+Table fact_flights {
+  flight_id bigint [pk, increment]
+
+  fecha_id integer [not null, note: 'Fecha local de salida programada']
+  airline_id integer [not null]
+  origin_airport_id integer [not null]
+  destination_airport_id integer [not null]
+  hora_salida_id smallint [not null, note: 'Hora local de CRSDepTime']
+  hora_llegada_id smallint [not null, note: 'Hora local de CRSArrTime']
+  cancelacion_id smallint [not null, note: 'Fila N si el vuelo no se canceló']
+
+  numero_vuelo integer [not null, note: 'Flight_Number_Reporting_Airline']
+  matricula varchar(10) [note: 'Tail_Number']
+  estado_vuelo varchar(10) [not null, note: 'Operado, Cancelado o Desviado']
+
+  salida_programada_utc timestamptz [note: 'CRSDepTime convertida']
+  salida_real_utc timestamptz [note: 'DepTime. Nula si se canceló']
+  llegada_programada_utc timestamptz [note: 'CRSArrTime convertida']
+  llegada_real_utc timestamptz [note: 'ArrTime. Nula si se canceló']
+
+  salida_retrasada smallint [note: 'DepDel15: 0/1. Nulo si se canceló']
+  llegada_retrasada smallint [note: 'ArrDel15: 0/1. Nulo si se canceló o desvió']
+  cancelado smallint [not null, note: 'Cancelled: 0/1']
+  desviado smallint [not null, note: 'Diverted: 0/1']
+
+  retraso_salida smallint [note: 'DepDelay en minutos. Negativo = salió antes']
+  retraso_llegada smallint [note: 'ArrDelay en minutos. Negativo = llegó antes']
+  retraso_total smallint [note: 'Calculada: retraso_llegada, con los adelantos como 0']
+  categoria_retraso varchar(20) [note: 'Calculada: <15, 15-29, 30-59, 60-119, 120 o más min']
+  duracion_programada smallint [note: 'CRSElapsedTime']
+  duracion_real smallint [note: 'ActualElapsedTime']
+  tiempo_aire smallint [note: 'AirTime']
+  taxi_salida smallint [note: 'TaxiOut']
+  taxi_llegada smallint [note: 'TaxiIn']
+  distancia smallint [not null, note: 'Distance, en millas']
+
+  min_aerolinea smallint [note: 'CarrierDelay. Nulo si el retraso es menor a 15 min']
+  min_clima smallint [note: 'WeatherDelay']
+  min_nas smallint [note: 'NASDelay']
+  min_seguridad smallint [note: 'SecurityDelay']
+  min_avion_previo smallint [note: 'LateAircraftDelay']
+
+  Indexes {
+    fecha_id
+    (airline_id, fecha_id)
+    (origin_airport_id, fecha_id)
+    (destination_airport_id, fecha_id)
+  }
+}
+
+// Solo los 30 aeropuertos con más tráfico (RA-07)
+Table fact_clima_diario {
+  fecha_id integer [not null]
+  airport_id integer [not null]
+  precipitacion_mm decimal(6,1)
+  nieve_mm decimal(6,1)
+  temp_min_c decimal(4,1)
+  temp_max_c decimal(4,1)
+  viento_medio_kmh decimal(5,1)
+
+  Indexes {
+    (fecha_id, airport_id) [pk]
+  }
+}
+
+// ---------- RELACIONES ----------
+
+Ref: fact_flights.fecha_id > dim_fecha.fecha_id
+Ref: fact_flights.airline_id > dim_airline.airline_id
+Ref: fact_flights.origin_airport_id > dim_airport.airport_id
+Ref: fact_flights.destination_airport_id > dim_airport.airport_id
+Ref: fact_flights.hora_salida_id > dim_hora.hora_id
+Ref: fact_flights.hora_llegada_id > dim_hora.hora_id
+Ref: fact_flights.cancelacion_id > dim_cancelacion.cancelacion_id
+Ref: fact_clima_diario.fecha_id > dim_fecha.fecha_id
+Ref: fact_clima_diario.airport_id > dim_airport.airport_id
